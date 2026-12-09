@@ -1,6 +1,6 @@
 # Handleiding autohide-nav-widget-panels voor AvNav
 
-Versie 1.0.0 · 9 december 2026
+Versie 1.0.1 · 9 december 2026
 
 ## Inleiding
 
@@ -14,7 +14,7 @@ De plugin werkt op AvNav release 20261102 en nieuwer. Hij is getest in een brows
 
 | Bestand | Waarvoor |
 | --- | --- |
-| `avnav-autohide-nav-widget-panels-1.0.0.zip` | De plugin. Deze upload je in AvNav. Te downloaden bij [Releases](../../../releases). |
+| `avnav-autohide-nav-widget-panels-1.0.1.zip` | De plugin. Deze upload je in AvNav. Te downloaden bij [Releases](../../../releases). |
 
 In de zip zit één map, `autohide-nav-widget-panels`, met `plugin.mjs` (de code), `plugin.css` (het verbergen en de aanraakstroken), `plugin.json` (versie en omschrijving), `icon.svg` en `LICENSE`. Je hoeft de zip niet uit te pakken.
 
