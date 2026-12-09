@@ -1,0 +1,34 @@
+# Venstertjes automatisch verbergen in AvNav (Nederlands)
+
+Verbergt op de kaartpagina van AvNav het linker widgetpaneel en de onderbalk als je het scherm een tijdje niet aanraakt (standaard 00:30). Tik in de rand van de kaart om ze weer te tonen. Getest in een browser met de actuele AvNav; nog niet getest op Android.
+
+De volledige handleiding staat in [docs/HANDLEIDING.md](docs/HANDLEIDING.md).
+
+## Installeren
+
+1. Download `avnav-autohide-nav-widget-panels-<versie>.zip` bij [Releases](../../releases).
+2. Hoofdmenu → **Plugins** → **Upload** → kies de zip.
+3. AvNav herladen of de app opnieuw starten. Er is geen widget nodig.
+
+Bijwerken: nieuwe zip uploaden over de oude heen.
+
+## Gebruik
+
+- Aan/uit: kaartpagina → **Tools** → **Auto hide navigation panels**. De regel licht op als het aan staat.
+- Instellingen: hoofdmenu → **User Apps** → **Autohide nav widget panels**. Ze worden op het apparaat zelf bewaard.
+- Zijn de panelen verborgen, dan toont een tik in de rand ze alleen. Een volgende tik op een venstertje werkt weer zoals altijd, bijvoorbeeld doorschakelen naar de instrumentpanelen.
+
+## Problemen
+
+| Wat je ziet | Oplossing |
+| --- | --- |
+| Panelen verdwijnen nooit | Controleer Tools → Auto hide navigation panels (moet oplichten) en Hide after (niet 00:00); in de bewerkmodus en met een open dialoog wordt niets verborgen |
+| Regel ontbreekt in Tools | Controleer op de Plugins-pagina of `user-autohide-nav-widget-panels` actief is. Na een AvNav-update kan de regel wegvallen; gebruik dan de instellingen of de knop "Widgets" |
+| Tik in de rand doet niets | Maak Edge area width groter, of kies Show again on: any tap on the map |
+| Knoppen rechts blijven staan | Die verbergt AvNav zelf: Display Settings → Buttons → auto hide buttons on NavPage |
+
+De instellingen staan beschreven in [README.md](README.md#settings).
+
+## Licentie
+
+MIT, © 2026 teesix. Zie [LICENSE](LICENSE).

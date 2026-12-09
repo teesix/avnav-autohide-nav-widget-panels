@@ -1,0 +1,63 @@
+# avnav-autohide-nav-widget-panels
+
+Auto hide the widget panels on the map page (NavPage) of [AvNav](https://github.com/wellenvogel/avnav).
+
+- After a configurable time without touching the screen (default 00:30) the left widget panel and the bottom widget bar fade out, so you see more of the chart.
+- Tap the edge of the map where the panels were to show them again. That tap does not reach the map, so the chart does not move and no feature info opens.
+- While the panels are visible, every touch (also panning and zooming) restarts the timer. While they are hidden, panning and zooming keep them hidden.
+- Switch it on or off on the map page under **Tools** → **Auto hide navigation panels**.
+- Nothing is hidden while editing the layout or while a dialog is open. Other pages are not touched.
+- Works together with the [scale bar plugin](https://github.com/teesix/avnav-scalebar-double-uom-full-zoom): with position "auto" the bar moves to the bottom left corner when the panels disappear, and back when they return.
+
+AvNav itself can only auto hide the buttons (Display Settings → Buttons → "auto hide buttons on NavPage"), not the widgets. Both can be used together.
+
+| Name | Value |
+| --- | --- |
+| Plugin | `autohide-nav-widget-panels` (shown in AvNav as `user-autohide-nav-widget-panels`) |
+| Widget | none, the plugin works on its own |
+| AvNav | 20261102 or newer for the zip plugin |
+
+**Tested in a browser against the current AvNav viewer; not yet tested on Android.** Raspberry Pi, Linux and Windows should work (JavaScript only, no Python) but have not been tested.
+
+## Installation
+
+1. Download `avnav-autohide-nav-widget-panels-<version>.zip` from [Releases](../../releases).
+2. AvNav main menu → **Plugins** → **Upload** → choose the zip.
+3. Reload AvNav (or restart the app).
+
+To update, upload a newer zip over the old one.
+
+## Settings
+
+Main menu → **User Apps** → **Autohide nav widget panels**. Settings are stored on the device itself (local storage), so each device can have its own.
+
+| Setting | Default | Meaning |
+| --- | --- | --- |
+| Auto hide navigation panels | on | Switch auto hiding on or off (same as the Tools entry) |
+| Hide after (mm:ss) | 00:30 | Time without touching the screen before the panels disappear; 00:00 switches it off |
+| Hide left panel | on | Include the widget panel on the left |
+| Hide bottom panel | on | Include the widget bar below the map |
+| Show again on | tap in the edge area | Or: any tap on the map (that first tap only shows the panels) |
+| Edge area width (px) | 40 | Width of the invisible touch area along the left and bottom edge of the map |
+| Button on map page | off | Extra button "Widgets" in the button bar to hide or show the panels right away |
+| Fade | on | Fade out and in (about 0.3 s) instead of switching at once |
+
+## Known limitation
+
+AvNav has no plugin API for the Navigation tools dialog. The plugin adds its row when the dialog opens. A future AvNav version may change that dialog; the row then simply does not appear and everything else keeps working (use the settings or the "Widgets" button instead).
+
+## Building
+
+```sh
+sh build.sh <version> [outdir]
+# e.g.
+sh build.sh 1.0.1
+```
+
+Creates `dist/avnav-autohide-nav-widget-panels-<version>.zip` from `src/`. Versions follow [semantic versioning](https://semver.org/); tag releases as `v<version>`.
+
+Nederlandstalige uitleg: [README.nl.md](README.nl.md) en de volledige [handleiding](docs/HANDLEIDING.md).
+
+## License
+
+MIT, see [LICENSE](LICENSE).
