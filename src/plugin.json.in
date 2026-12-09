@@ -1,0 +1,4 @@
+{
+    "version": "__VERSION__",
+    "description": "Auto hide the widget panels on the NavPage after a timeout"
+}

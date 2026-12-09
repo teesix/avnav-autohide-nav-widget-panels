@@ -1,0 +1,37 @@
+/* autohide-nav-widget-panels __VERSION__ - MIT License */
+
+/* panels that can be hidden, only on the map page and never while editing the layout */
+body.ahnwp-left #navpage:not(.editing) .widgetContainer.left,
+body.ahnwp-bottom #navpage:not(.editing) .bottomSection {
+    transition: opacity 0.3s ease;
+}
+body.ahnwp-nofade.ahnwp-left #navpage:not(.editing) .widgetContainer.left,
+body.ahnwp-nofade.ahnwp-bottom #navpage:not(.editing) .bottomSection {
+    transition: none;
+}
+body.ahnwp-fading.ahnwp-left #navpage:not(.editing) .widgetContainer.left,
+body.ahnwp-fading.ahnwp-bottom #navpage:not(.editing) .bottomSection {
+    opacity: 0;
+    pointer-events: none;
+}
+body.ahnwp-hidden.ahnwp-left #navpage:not(.editing) .widgetContainer.left,
+body.ahnwp-hidden.ahnwp-bottom #navpage:not(.editing) .bottomSection {
+    display: none !important;
+}
+
+/* invisible touch areas over the map edges */
+.ahnwpStrip {
+    position: fixed;
+    z-index: 90;
+    background: transparent;
+    touch-action: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* entry in Tools -> Navigation tools */
+.button.ahnwpToggle:after {
+    content: 'Auto hide navigation panels';
+}
+.ahnwpIcon {
+    background-image: url('icon.svg');
+}
