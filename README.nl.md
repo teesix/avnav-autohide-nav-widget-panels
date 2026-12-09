@@ -2,7 +2,7 @@
 
 Verbergt op de kaartpagina van AvNav het linker widgetpaneel en de onderbalk als je het scherm een tijdje niet aanraakt (standaard 00:30). Tik in de rand van de kaart om ze weer te tonen. Getest in een browser met de actuele AvNav; nog niet getest op Android.
 
-De volledige handleiding staat in [docs/HANDLEIDING.md](docs/HANDLEIDING.md).
+De volledige handleiding staat in [docs/HANDLEIDING.md](docs/HANDLEIDING.md). Ook in het [Engels](docs/MANUAL.md) en [Duits](docs/HANDBUCH.md).
 
 ## Installeren
 
