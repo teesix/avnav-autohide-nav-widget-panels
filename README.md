@@ -56,7 +56,7 @@ sh build.sh 1.0.1
 
 Creates `dist/avnav-autohide-nav-widget-panels-<version>.zip` from `src/`. Versions follow [semantic versioning](https://semver.org/); tag releases as `v<version>`.
 
-Nederlandstalige uitleg: [README.nl.md](README.nl.md) en de volledige [handleiding](docs/HANDLEIDING.md).
+Full manual: [English](docs/MANUAL.md) · [Deutsch](docs/HANDBUCH.md) · [Nederlands](docs/HANDLEIDING.md). Nederlandstalige korte uitleg: [README.nl.md](README.nl.md).
 
 ## License
 

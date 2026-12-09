@@ -2,6 +2,8 @@
 
 Versie 1.0.1 · 9 december 2026
 
+Andere talen: [English](MANUAL.md) · [Deutsch](HANDBUCH.md)
+
 ## Inleiding
 
 Op de kaartpagina van AvNav staan links en onder witte venstertjes (widgets) met gegevens als positie, zoom, wind, diepte, route, tijd, koers en snelheid. Ze nemen een flink deel van de kaart weg. Deze plugin verbergt het linker paneel en de onderbalk automatisch als je het scherm een instelbare tijd niet aanraakt, en toont ze weer zodra je de rand van de kaart aanraakt.
