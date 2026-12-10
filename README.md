@@ -17,7 +17,7 @@ AvNav itself can only auto hide the buttons (Display Settings → Buttons → "a
 | Widget | none, the plugin works on its own |
 | AvNav | 20261102 or newer for the zip plugin |
 
-**Tested in a browser against the current AvNav viewer; not yet tested on Android.** Raspberry Pi, Linux and Windows should work (JavaScript only, no Python) but have not been tested.
+**Tested in a browser against the current AvNav viewer; also tested on Android.** Raspberry Pi, Linux and Windows should work (JavaScript only, no Python) but have not been tested.
 
 ## Installation
 
