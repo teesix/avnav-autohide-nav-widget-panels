@@ -12,6 +12,15 @@ De volledige handleiding staat in [docs/HANDLEIDING.md](docs/HANDLEIDING.md). Oo
 
 Bijwerken: nieuwe zip uploaden over de oude heen.
 
+**Op elk platform hetzelfde.** Deze stappen zijn gelijk op Android (app), Raspberry Pi (AvNav-image of OpenPlotter), Linux en Windows, met dezelfde zip. Het enige verschil is vanaf waar je uploadt:
+
+| Platform | Uploaden vanaf | Herladen (stap 3) |
+| --- | --- | --- |
+| Android | de AvNav-app zelf, met de zip op de telefoon of tablet | app afsluiten en opnieuw starten |
+| Raspberry Pi, Linux, Windows | een browser die met die AvNav-server verbonden is (bijv. `http://<ip>:8080`), met de zip op het apparaat waarop de browser draait | pagina vernieuwen |
+
+"AvNav in de browser" is geen apart platform: installeer de plugin één keer op de server, dan heeft elke browser die ermee verbonden is hem. De instellingen worden wel per apparaat of browser bewaard. Mappen per platform: [handleiding](docs/HANDLEIDING.md#installeren-per-platform).
+
 ## Gebruik
 
 - Aan/uit: kaartpagina → **Tools** → **Auto hide navigation panels**. De regel licht op als het aan staat.

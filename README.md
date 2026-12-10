@@ -27,6 +27,15 @@ AvNav itself can only auto hide the buttons (Display Settings → Buttons → "a
 
 To update, upload a newer zip over the old one.
 
+**Same on every platform.** These steps are identical on Android (app), Raspberry Pi (AvNav image or OpenPlotter), Linux and Windows, with the same zip. The only difference is where you upload from:
+
+| Platform | Upload from | Reload (step 3) |
+| --- | --- | --- |
+| Android | the AvNav app itself, with the zip on the phone or tablet | close and restart the app |
+| Raspberry Pi, Linux, Windows | a browser connected to that AvNav server (e.g. `http://<ip>:8080`), with the zip on the device running the browser | refresh the page |
+
+"AvNav in the browser" is not a separate platform: install the plugin once on the server and every browser connected to it has it. The settings, however, are stored per device or browser. Plugin folders per platform: [manual](docs/MANUAL.md#installing-per-platform).
+
 ## Settings
 
 Main menu → **User Apps** → **Autohide nav widget panels**. Settings are stored on the device itself (local storage), so each device can have its own.

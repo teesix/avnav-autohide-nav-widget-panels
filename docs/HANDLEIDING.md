@@ -10,7 +10,7 @@ Op de kaartpagina van AvNav staan links en onder witte venstertjes (widgets) met
 
 AvNav kan zelf alleen de knoppenbalk rechts automatisch verbergen (Display Settings → Buttons → "auto hide buttons on NavPage"). Die instelling blijft gewoon bruikbaar; samen geven ze een bijna volledig vrije kaart.
 
-De plugin werkt op AvNav release 20261102 en nieuwer. Hij is getest in een browser met de actuele AvNav-viewer en nog niet op Android. Raspberry Pi, Linux en Windows zouden moeten werken (alleen JavaScript, geen Python), maar zijn niet getest.
+De plugin werkt op AvNav release 20261102 en nieuwer. Hij is getest in een browser met de actuele AvNav-viewer en nog niet op Android. Raspberry Pi, Linux en Windows zouden moeten werken (alleen JavaScript, geen Python), maar zijn niet getest. De installatie is op alle platforms hetzelfde, zie [Installeren per platform](#installeren-per-platform).
 
 ## Bestanden
 
@@ -25,12 +25,33 @@ De plugin heet in AvNav `user-autohide-nav-widget-panels`. Er is geen widget: de
 ## Installeren
 
 1. Hoofdmenu → **Plugins** → **Upload** → kies de zip.
-2. AvNav herladen, of de app afsluiten en opnieuw starten.
+2. AvNav herladen: in de Android-app de app afsluiten en opnieuw starten, in een browser (Pi, Linux, Windows) de pagina vernieuwen.
 3. Ga naar de kaartpagina. Na 30 seconden zonder aanraking verdwijnen de venstertjes.
 
 Bijwerken gaat net zo: nieuwe zip uploaden over de oude heen. Je instellingen blijven bewaard.
 
 Verwijderen: hoofdmenu → **Plugins** → `user-autohide-nav-widget-panels` → verwijderen. Tijdelijk uitzetten kan ook op die pagina (disable), of met de schakelaar in Tools.
+
+## Installeren per platform
+
+**De installatie is op elk platform hetzelfde:** hoofdmenu → **Plugins** → **Upload** → kies de zip. Er is één zip voor alle platforms, want de plugin bevat alleen JavaScript (geen Python). Er is geen widget en geen layout nodig: na het herladen werkt de plugin meteen. Er zijn maar twee verschillen: vanaf welk apparaat je uploadt, en hoe je AvNav daarna herlaadt.
+
+| Platform | Waar je uploadt | Herladen na uploaden | Map waarin AvNav de plugin zet | Getest |
+| --- | --- | --- | --- | --- |
+| Android (AvNav-app) | In de app zelf. Zet de zip eerst op de telefoon of tablet, bijvoorbeeld in Downloads. | App afsluiten en opnieuw starten | Werkmap van de app, submap `plugins`. Bij Internal Storage (standaard) kun je daar niet bij met een bestandsbeheerder. Bij External Storage: `Android/data/de.wellenvogel.avnav.main/files/plugins` | nee |
+| Raspberry Pi met AvNav-image | In een browser op een apparaat dat met de Pi verbonden is, bijvoorbeeld `http://<ip-van-de-pi>:8080`, of in Firefox op het scherm van de Pi. De zip moet op het apparaat staan waarop die browser draait. | Pagina vernieuwen | `/home/pi/avnav/data/plugins` | nee |
+| Raspberry Pi met OpenPlotter | Idem: browser naar de Pi, standaard poort 8080 | Pagina vernieuwen | Datamap van AvNav (de map met `avnav_server.xml`), submap `plugins` | nee |
+| Linux (pakket, `avnavservice`) | Browser op dezelfde computer (`http://localhost:8080`) of op een ander apparaat in het netwerk | Pagina vernieuwen | `~/avnav/plugins` | nee |
+| Windows (`avnavservice`) | Browser; het AvNav-icoon in het systeemvak → **Open** opent hem | Pagina vernieuwen | `C:\Users\<naam>\AvNav\plugins` (de map AvNav in je gebruikersprofiel) | nee |
+
+**En "AvNav in de browser"?** Dat is geen apart platform. Een browser toont altijd de AvNav van een server: een Raspberry Pi, een Linux- of Windows-computer. Je installeert de plugin één keer op die server, en daarna krijgt elke browser die met de server verbonden is hem automatisch: telefoon, tablet, laptop of het scherm aan boord. Je hoeft niets per apparaat te installeren.
+
+- **Instellingen gelden per apparaat.** Ze worden bewaard in de app of browser van het apparaat zelf (local storage), niet op de server. Een telefoon en een tablet aan dezelfde Pi kunnen dus elk hun eigen instellingen hebben. Wissel je van browser, dan begin je weer met de standaardwaarden.
+- **Getest** is de plugin tot nu toe alleen in een browser met de actuele AvNav-viewer, nog niet op een van de platforms in de tabel hierboven.
+- **Handmatig installeren** (Pi, Linux, Windows, of Android met External Storage) kan ook: pak de zip uit in de map `plugins` hierboven, zodat er `plugins/autohide-nav-widget-panels/plugin.mjs` staat, en herstart AvNav. Uploaden via Plugins → Upload is eenvoudiger en doet hetzelfde.
+- **Debian-pakketten** (system-plugins) zijn niet nodig. Die zijn bedoeld voor plugins met Python-code.
+
+Bron: de AvNav-documentatie over [plugins](https://github.com/wellenvogel/avnav/blob/master/newDoc/docs/en/special/plugins.md), [Android](https://github.com/wellenvogel/avnav/blob/master/newDoc/docs/en/installation/android.md), [Raspberry Pi](https://github.com/wellenvogel/avnav/blob/master/newDoc/docs/en/installation/raspberry.md), [Linux](https://github.com/wellenvogel/avnav/blob/master/newDoc/docs/en/installation/linux.md) en [Windows](https://github.com/wellenvogel/avnav/blob/master/newDoc/docs/en/installation/windows.md). Zie je op een platform iets geks? Meld het via [Issues](../../../issues).
 
 ## Hoe het werkt
 
