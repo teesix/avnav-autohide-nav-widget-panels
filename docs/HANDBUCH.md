@@ -10,7 +10,7 @@ Auf der Kartenseite von AvNav stehen links und unten weiße Kästchen (Widgets) 
 
 AvNav selbst kann nur die Buttonleiste rechts automatisch ausblenden (Display Settings → Buttons → "auto hide buttons on NavPage"). Diese Einstellung lässt sich weiterhin nutzen; zusammen ergeben sie eine fast völlig freie Karte.
 
-Das Plugin funktioniert mit AvNav Release 20261102 und neuer. Es wurde in einem Browser mit dem aktuellen AvNav-Viewer getestet, noch nicht auf Android. Raspberry Pi, Linux und Windows sollten funktionieren (nur JavaScript, kein Python), wurden aber nicht getestet.
+Das Plugin funktioniert mit AvNav Release 20261102 und neuer. Es wurde in einem Browser mit dem aktuellen AvNav-Viewer getestet, noch nicht auf Android. Raspberry Pi, Linux und Windows sollten funktionieren (nur JavaScript, kein Python), wurden aber nicht getestet. Die Installation ist auf allen Plattformen gleich, siehe [Installation je Plattform](#installation-je-plattform).
 
 ## Dateien
 
@@ -25,12 +25,33 @@ In AvNav heißt das Plugin `user-autohide-nav-widget-panels`. Es gibt kein Widge
 ## Installation
 
 1. Hauptmenü → **Plugins** → **Upload** → Zip-Datei wählen.
-2. AvNav neu laden oder die App schließen und neu starten.
+2. AvNav neu laden: in der Android-App die App schließen und neu starten, im Browser (Pi, Linux, Windows) die Seite neu laden.
 3. Zur Kartenseite gehen. Nach 30 Sekunden ohne Berührung verschwinden die Panels.
 
 Aktualisieren geht genauso: neue Zip-Datei über die alte hochladen. Deine Einstellungen bleiben erhalten.
 
 Entfernen: Hauptmenü → **Plugins** → `user-autohide-nav-widget-panels` → löschen. Vorübergehend ausschalten geht auch auf dieser Seite (disable) oder mit dem Schalter unter Tools.
+
+## Installation je Plattform
+
+**Die Installation ist auf jeder Plattform gleich:** Hauptmenü → **Plugins** → **Upload** → Zip auswählen. Es gibt ein Zip für alle Plattformen, weil das Plugin nur JavaScript enthält (kein Python). Es ist kein Widget und keine Layout-Änderung nötig: Nach dem Neuladen funktioniert das Plugin sofort. Es gibt nur zwei Unterschiede: von welchem Gerät du hochlädst und wie du AvNav danach neu lädst.
+
+| Plattform | Wo du hochlädst | Neu laden nach dem Hochladen | Ordner, in den AvNav das Plugin legt | Getestet |
+| --- | --- | --- | --- | --- |
+| Android (AvNav-App) | In der App selbst. Leg das Zip zuerst auf das Telefon oder Tablet, zum Beispiel in Downloads. | App beenden und neu starten | Arbeitsverzeichnis der App, Unterordner `plugins`. Bei Internal Storage (Standard) kommt ein Dateimanager nicht heran. Bei External Storage: `Android/data/de.wellenvogel.avnav.main/files/plugins` | nein |
+| Raspberry Pi mit AvNav-Image | In einem Browser auf einem Gerät, das mit dem Pi verbunden ist, zum Beispiel `http://<IP-des-Pi>:8080`, oder in Firefox auf dem Bildschirm des Pi. Das Zip muss auf dem Gerät liegen, auf dem dieser Browser läuft. | Seite neu laden | `/home/pi/avnav/data/plugins` | nein |
+| Raspberry Pi mit OpenPlotter | Ebenso: Browser zum Pi, Standardport 8080 | Seite neu laden | AvNav-Datenverzeichnis (der Ordner mit `avnav_server.xml`), Unterordner `plugins` | nein |
+| Linux (Paket, `avnavservice`) | Browser auf demselben Computer (`http://localhost:8080`) oder auf einem anderen Gerät im Netzwerk | Seite neu laden | `~/avnav/plugins` | nein |
+| Windows (`avnavservice`) | Browser; das AvNav-Symbol im Infobereich → **Open** öffnet ihn | Seite neu laden | `C:\Users\<Name>\AvNav\plugins` (der Ordner AvNav in deinem Benutzerprofil) | nein |
+
+**Und „AvNav im Browser“?** Das ist keine eigene Plattform. Ein Browser zeigt immer das AvNav eines Servers: eines Raspberry Pi, eines Linux- oder Windows-Computers. Du installierst das Plugin einmal auf diesem Server, und jeder Browser, der damit verbunden ist, bekommt es automatisch: Telefon, Tablet, Laptop oder der Bildschirm an Bord. Pro Gerät ist nichts zu installieren.
+
+- **Einstellungen gelten je Gerät.** Sie werden in der App oder im Browser des Geräts selbst gespeichert (Local Storage), nicht auf dem Server. Ein Telefon und ein Tablet am selben Pi können also eigene Einstellungen haben. Wechselst du den Browser, beginnst du wieder mit den Standardwerten.
+- **Getestet** wurde das Plugin bisher nur in einem Browser mit dem aktuellen AvNav-Viewer, noch auf keiner der Plattformen in der Tabelle oben.
+- **Manuelle Installation** (Pi, Linux, Windows oder Android mit External Storage) geht auch: Entpack das Zip in den obigen Ordner `plugins`, sodass `plugins/autohide-nav-widget-panels/plugin.mjs` entsteht, und starte AvNav neu. Das Hochladen über Plugins → Upload ist einfacher und bewirkt dasselbe.
+- **Debian-Pakete** (System-Plugins) sind nicht nötig. Sie sind für Plugins mit Python-Code gedacht.
+
+Quelle: die AvNav-Dokumentation zu [Plugins](https://github.com/wellenvogel/avnav/blob/master/newDoc/docs/en/special/plugins.md), [Android](https://github.com/wellenvogel/avnav/blob/master/newDoc/docs/en/installation/android.md), [Raspberry Pi](https://github.com/wellenvogel/avnav/blob/master/newDoc/docs/en/installation/raspberry.md), [Linux](https://github.com/wellenvogel/avnav/blob/master/newDoc/docs/en/installation/linux.md) und [Windows](https://github.com/wellenvogel/avnav/blob/master/newDoc/docs/en/installation/windows.md). Fällt dir auf einer Plattform etwas auf? Melde es bitte über [Issues](../../../issues).
 
 ## So funktioniert es
 
