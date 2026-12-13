@@ -3,7 +3,7 @@
 Auto hide the widget panels on the map page (NavPage) of [AvNav](https://github.com/wellenvogel/avnav).
 
 - After a configurable time without touching the screen (default 00:30) the left widget panel and the bottom widget bar fade out, so you see more of the chart.
-- Long press (half a second, finger still) where the panels were to show them again. That long press does not reach the map, so the chart does not move and no feature info opens. A short tap there works on the map as usual, e.g. for object info. The time bar of the RWS layer plugin works the same way.
+- Tap the edge of the map where the panels were to show them again. That tap does not reach the map, so the chart does not move and no feature info opens.
 - While the panels are visible, every touch (also panning and zooming) restarts the timer. While they are hidden, panning and zooming keep them hidden.
 - Switch it on or off on the map page under **Tools** → **Auto hide navigation panels**.
 - Nothing is hidden while editing the layout or while a dialog is open. Other pages are not touched.
@@ -46,7 +46,8 @@ Main menu → **User Apps** → **Autohide nav widget panels**. Settings are sto
 | Hide after (mm:ss) | 00:30 | Time without touching the screen before the panels disappear; 00:00 switches it off |
 | Hide left panel | on | Include the widget panel on the left |
 | Hide bottom panel | on | Include the widget bar below the map |
-| Show again on | long press where the panels were | Or: long press anywhere on the map |
+| Show again on | tap in the edge area | Or: any tap on the map (that first tap only shows the panels) |
+| Edge area width (px) | 40 | Width of the invisible touch area along the left and bottom edge of the map |
 | Button on map page | off | Extra button "Widgets" in the button bar to hide or show the panels right away |
 | Fade | on | Fade out and in (about 0.3 s) instead of switching at once |
 
