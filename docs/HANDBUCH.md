@@ -1,6 +1,6 @@
 # Handbuch zu autohide-nav-widget-panels für AvNav
 
-Plugin-Version 1.0.1 · Handbuch v0.7 · 11. Dezember 2026
+Plugin-Version 1.1.0 · Handbuch v0.8 · 13. Dezember 2026
 
 Dieses Handbuch gibt es auch auf Niederländisch (Nederlands) und Englisch (English). Alle Sprachversionen stehen im [docs-Ordner](https://github.com/teesix/avnav-autohide-nav-widget-panels/tree/main/docs).
 
@@ -8,7 +8,7 @@ Die Bezeichnungen der AvNav-Oberfläche sind auf Englisch, so wie sie in der App
 
 ## Einleitung
 
-Auf dem Navigationsbildschirm von AvNav stehen links und unten weiße Fensterchen (Widgets) mit Daten wie Position, Zoom, Wind, Tiefe, Route, Zeit, Kurs und Geschwindigkeit. Sie verdecken einen großen Teil der Karte. Dieses Plugin blendet das linke Panel und die untere Leiste automatisch aus, wenn Sie den Bildschirm eine einstellbare Zeit nicht berühren, und zeigt sie wieder, sobald Sie den Rand der Karte berühren.
+Auf dem Navigationsbildschirm von AvNav stehen links und unten weiße Fensterchen (Widgets) mit Daten wie Position, Zoom, Wind, Tiefe, Route, Zeit, Kurs und Geschwindigkeit. Sie verdecken einen großen Teil der Karte. Dieses Plugin blendet das linke Panel und die untere Leiste automatisch aus, wenn Sie den Bildschirm eine einstellbare Zeit nicht berühren, und zeigt sie wieder, wenn Sie den Finger kurz dort halten, wo sie standen.
 
 AvNav selbst kann nur die Tastenleiste rechts automatisch ausblenden (Display Settings → Buttons → „auto hide buttons on NavPage“). Diese Einstellung bleibt nutzbar; zusammen ergeben sie eine fast völlig freie Karte.
 
@@ -18,9 +18,9 @@ Das Plugin funktioniert mit AvNav Release 20261102 und neuer. Es wurde unter And
 
 | Datei | Zweck |
 | --- | --- |
-| `avnav-autohide-nav-widget-panels-1.0.1.zip` | Das Plugin. Diese Datei laden Sie in AvNav hoch. Sie laden sie von der [Releases-Seite](https://github.com/teesix/avnav-autohide-nav-widget-panels/releases) herunter, unter der Überschrift **Assets**. |
+| `avnav-autohide-nav-widget-panels-1.1.0.zip` | Das Plugin. Diese Datei laden Sie in AvNav hoch. Sie laden sie von der [Releases-Seite](https://github.com/teesix/avnav-autohide-nav-widget-panels/releases) herunter, unter der Überschrift **Assets**. |
 
-Das Zip enthält einen Ordner, `autohide-nav-widget-panels`, mit `plugin.mjs` (dem Code), `plugin.css` (dem Ausblenden und den Berührungsstreifen), `plugin.json` (Version und Beschreibung), `icon.svg` und `LICENSE`. Entpacken Sie es nicht! Achten Sie auch darauf, dass Ihre Dateimanager-App es nicht entpackt.
+Das Zip enthält einen Ordner, `autohide-nav-widget-panels`, mit `plugin.mjs` (dem Code), `plugin.css` (dem Ausblenden), `plugin.json` (Version und Beschreibung), `icon.svg` und `LICENSE`. Entpacken Sie es nicht! Achten Sie auch darauf, dass Ihre Dateimanager-App es nicht entpackt.
 
 In AvNav heißt das Plugin `user-autohide-nav-widget-panels`. Es gibt kein Widget: Das Plugin startet von selbst, wenn AvNav lädt.
 
@@ -28,9 +28,9 @@ In AvNav heißt das Plugin `user-autohide-nav-widget-panels`. Es gibt kein Widge
 
 Für alle, die AvNav schon kennen. Alle Schritte sind enthalten, ohne Erklärung. Wenn Sie wissen möchten, was Sie tun und warum, verwenden Sie die **Ausführliche Installation mit Erklärung** unten.
 
-1. Laden Sie `avnav-autohide-nav-widget-panels-1.0.1.zip` (oder die neuere Version) von der [Releases-Seite](https://github.com/teesix/avnav-autohide-nav-widget-panels/releases) (unter **Assets**) auf das Gerät herunter, mit dem Sie AvNav verwenden. Entpacken Sie es nicht! Achten Sie auch darauf, dass Ihre Dateimanager-App es nicht entpackt.
+1. Laden Sie `avnav-autohide-nav-widget-panels-1.1.0.zip` (oder die neuere Version) von der [Releases-Seite](https://github.com/teesix/avnav-autohide-nav-widget-panels/releases) (unter **Assets**) auf das Gerät herunter, mit dem Sie AvNav verwenden. Entpacken Sie es nicht! Achten Sie auch darauf, dass Ihre Dateimanager-App es nicht entpackt.
 2. **Menu** → **Plugins** → **Upload** → Zip auswählen. Erscheint oben rechts ein Symbol einer Datei mit geschweiften Klammern { }, tippen Sie darauf und bestätigen „Reload?“ mit **Ok**.
-3. Gehen Sie zum Navigationsbildschirm und berühren Sie den Bildschirm 30 Sekunden lang nicht. Die Panels links und unten verschwinden. Tippen Sie in den linken oder unteren Rand der Karte, um sie zurückzuholen.
+3. Gehen Sie zum Navigationsbildschirm und berühren Sie den Bildschirm 30 Sekunden lang nicht. Die Panels links und unten verschwinden. Halten Sie den Finger eine halbe Sekunde still dort, wo sie standen, um sie zurückzuholen.
 4. Optional: Einstellungen über **Menu** → **User Apps** → Taste **Panels** (Autohide nav widget panels).
 
 Sie müssen an Ihrem Layout nichts ändern. Dieses Plugin hat kein Widget.
@@ -56,7 +56,7 @@ AvNav installiert ein Plugin aus einer Zip-Datei. Diese Datei muss auf dem Gerä
 
 1. Öffnen Sie auf diesem Gerät die Releases-Seite dieses Plugins:
    https://github.com/teesix/avnav-autohide-nav-widget-panels/releases
-2. Schauen Sie bei der obersten Version auf der Seite (das ist die neueste) unter der Überschrift **Assets** und tippen Sie auf `avnav-autohide-nav-widget-panels-1.0.1.zip` (oder die neuere Version).
+2. Schauen Sie bei der obersten Version auf der Seite (das ist die neueste) unter der Überschrift **Assets** und tippen Sie auf `avnav-autohide-nav-widget-panels-1.1.0.zip` (oder die neuere Version).
 
    ![Releases-Seite mit dem Zip unter Assets](plaatjes/A00a-releases-assets.png)
 
@@ -90,7 +90,7 @@ Verwenden Sie AvNav auf einem Raspberry Pi, unter Linux oder Windows über einen
 
    ![Plugins-Seite mit der Taste Upload](plaatjes/A00d-plugins-upload.png)
 
-4. Das Fenster zur Dateiauswahl öffnet sich. Gehen Sie zu **Downloads** und tippen Sie auf `avnav-autohide-nav-widget-panels-1.0.1.zip` (oder die neuere Version).
+4. Das Fenster zur Dateiauswahl öffnet sich. Gehen Sie zu **Downloads** und tippen Sie auf `avnav-autohide-nav-widget-panels-1.1.0.zip` (oder die neuere Version).
 
    ![Datei in Downloads auswählen](plaatjes/A00c-bestand-kiezen.png)
 
@@ -115,9 +115,9 @@ Damit zeigt AvNav an, dass sich Plugin-Code geändert hat und dass ein Neuladen 
 
 3. Berühren Sie den Bildschirm 30 Sekunden lang nicht. Das Panel links und die Leiste unten verblassen und verschwinden. Ein größerer Teil der Karte ist sichtbar.
 
-   ![Navigationsbildschirm mit ausgeblendeten Panels; die Pfeile zeigen auf den linken und unteren Rand](plaatjes/A11-panelen-verborgen.jpg)
+   ![Navigationsbildschirm mit ausgeblendeten Panels; die Pfeile zeigen dorthin, wo die Panels standen](plaatjes/A11-panelen-verborgen.jpg)
 
-4. Tippen Sie in den linken oder unteren Rand der Karte, zum Beispiel an eine der Stellen, auf die die Pfeile zeigen. Dort liegt ein unsichtbarer Streifen von etwa einer Fingerbreite. Die Panels kommen zurück. Dieses Tippen verschiebt die Karte nicht.
+4. Halten Sie den Finger eine halbe Sekunde still dort, wo ein Panel stand, zum Beispiel dort, wohin die Pfeile zeigen. Die Panels kommen zurück. Dieses lange Drücken verschiebt die Karte nicht und öffnet keine Objektinfo. Ein kurzes Tippen an dieser Stelle wirkt wie gewohnt auf die Karte, zum Beispiel für die Objektinfo.
 
    ![Die Panels sind zurück](plaatjes/A12-panelen-terug.jpg)
 
@@ -193,14 +193,17 @@ Quelle: die AvNav-Dokumentation zu [Plugins](https://github.com/wellenvogel/avna
 
 ### Wieder einblenden
 
-- Standard: Tippen Sie in den Rand der Karte, links oder unten. Dort liegt ein unsichtbarer Berührungsstreifen von 40 Pixeln Breite. Dieses Tippen geht nicht an die Karte weiter: Die Karte verschiebt sich nicht und es öffnet sich keine Tonnen- oder Positionsinfo.
-- Mit der Einstellung „any tap on the map“ zeigt jedes Tippen auf die Karte die Panels; dieses erste Tippen bewirkt sonst nichts.
-- Sind die Panels wieder sichtbar, funktioniert ein Tippen auf ein Fensterchen wie immer. Wer jetzt auf ein Fensterchen tippt, um zu den Instrumentenseiten zu gehen, tippt also zuerst in den Rand, um die Fensterchen zu zeigen, und dann auf das Fensterchen.
+- Standard: Drücken Sie lange (eine halbe Sekunde, Finger still) dort, wo ein Panel stand: links, wo das linke Panel stand, oder unten, wo die untere Leiste stand. Die Panels kommen zurück. Dieses lange Drücken geht nicht an die Karte weiter: Die Karte verschiebt sich nicht und es öffnet sich keine Tonnen- oder Positionsinfo.
+- Ein kurzes Tippen an dieser Stelle wirkt wie gewohnt auf die Karte, zum Beispiel für die Objektinfo. Die Panels bleiben dann ausgeblendet.
+- Bewegt sich Ihr Finger mehr als etwa 10 Pixel oder setzen Sie einen zweiten Finger auf, zählt es nicht als langes Drücken, und Sie verschieben oder zoomen wie gewohnt.
+- Mit der Einstellung „long press anywhere on the map“ funktioniert langes Drücken überall auf der Karte.
+- Sind die Panels wieder sichtbar, funktioniert ein Tippen auf ein Fensterchen wie immer. Wer auf ein Fensterchen tippt, um zu den Instrumentenseiten zu gehen, drückt also zuerst lange, um die Fensterchen zu zeigen, und tippt dann auf das Fensterchen.
+- Die Zeitleiste der RWS-Ebene funktioniert genauso: kurzes Tippen geht an die Karte, langes Drücken holt die Zeitleiste zurück.
 
 ### Timer beim Betrachten
 
 - Solange die Panels sichtbar sind, startet jede Berührung den Timer neu, auch Verschieben und Zoomen der Karte.
-- Sind sie schon ausgeblendet, bleiben sie beim Verschieben und Zoomen ausgeblendet. Nur ein Tippen in den Rand zeigt sie wieder.
+- Sind sie schon ausgeblendet, bleiben sie beim Verschieben und Zoomen ausgeblendet. Nur langes Drücken dort, wo sie standen, zeigt sie wieder.
 
 ### Ein und aus über Tools
 
@@ -225,8 +228,7 @@ Schalten Sie in den Einstellungen „Button on map page“ ein, erscheint eine T
 | Hide after (mm:ss) | 00:30 | Zeit ohne Berührung, bis die Panels verschwinden, zum Beispiel 00:30 oder 02:00 (höchstens 99:59). 00:00 schaltet das Ausblenden aus. |
 | Hide left panel | ein | Das linke Widget-Panel einbeziehen. |
 | Hide bottom panel | ein | Die untere Widget-Leiste einbeziehen. |
-| Show again on | tap in the edge area | Tippen in den Rand, oder jedes Tippen auf die Karte (any tap on the map). |
-| Edge area width (px) | 40 | Breite des unsichtbaren Berührungsstreifens. Nur sichtbar bei „tap in the edge area“. |
+| Show again on | long press where the panels were | Langes Drücken dort, wo die Panels standen, oder überall auf der Karte (long press anywhere on the map). |
 | Button on map page | aus | Zusätzliche Taste „Widgets“ in der Tastenleiste. |
 | Fade | ein | Kurzes Verblassen beim Aus- und Einblenden, oder sofort wechseln. |
 
@@ -234,7 +236,7 @@ Schalten Sie in den Einstellungen „Button on map page“ ein, erscheint eine T
 
 Das [Maßstabsleisten-Plugin](https://github.com/teesix/avnav-scalebar-double-uom-full-zoom) mit Position „auto“ sucht sich selbst die freie Ecke unten links, neben dem linken Panel und über der unteren Leiste. Ausgeblendete Panels zählt es nicht mit. Verschwinden die Fensterchen, rückt die Leiste von selbst in die echte Ecke unten links; kommen sie zurück, rückt sie wieder mit. An der Maßstabsleiste müssen Sie nichts einstellen.
 
-In der Ecke liegt der Berührungsstreifen über der Maßstabsleiste. Ein Tippen auf die Leiste zeigt dann die Fensterchen. Die Leiste selbst reagiert nicht auf Tippen, es geht also nichts verloren.
+Steht die Maßstabsleiste in der Ecke an einer Stelle, wo ein Panel stand, holt langes Drücken auf die Leiste die Panels zurück. Die Leiste selbst reagiert nicht auf Berühren, es geht also nichts verloren.
 
 ## Fehlerbehebung
 
@@ -243,8 +245,8 @@ In der Ecke liegt der Berührungsstreifen über der Maßstabsleiste. Ein Tippen 
 | Panels verschwinden nie | Prüfen Sie Tools → Auto hide navigation panels (muss hervorgehoben sein) und Hide after (nicht 00:00). Ist das Layout im Bearbeitungsmodus oder ein Dialog offen, wird nichts ausgeblendet. |
 | Zeile fehlt in Tools | Prüfen Sie auf der Seite Plugins, ob `user-autohide-nav-widget-panels` aktiv ist, und laden Sie AvNav neu. Fehlt sie nach einem AvNav-Update, verwenden Sie die Einstellungen (**Menu** → **User Apps** → **Panels**) oder die Taste **Widgets** (einschalten mit **Button on map page** in diesen Einstellungen). |
 | Einstellungen nicht zu finden | **Menu** → **User Apps** → Taste **Panels**. Steht sie nicht da, ist das Plugin nicht geladen: Laden Sie AvNav neu. |
-| Tippen in den Rand bewirkt nichts | Vergrößern Sie Edge area width oder wählen Sie Show again on: any tap on the map. |
-| Die Karte reagiert auf das erste Tippen | Sie haben außerhalb des Rands getippt. Tippen Sie näher an der linken oder unteren Seite, oder wählen Sie „any tap on the map“. |
+| Panels kommen nicht zurück | Halten Sie den Finger wirklich eine halbe Sekunde still dort, wo ein Panel stand. Oder wählen Sie Show again on: long press anywhere on the map. |
+| Kurzes Tippen zeigt Objektinfo statt der Panels | Das ist so gewollt: kurzes Tippen wirkt auf die Karte, langes Drücken holt die Panels zurück. |
 | Tasten rechts bleiben stehen | Die blendet AvNav selbst aus: Display Settings → Buttons → auto hide buttons on NavPage. |
 
 ## Fragen und Rückmeldungen

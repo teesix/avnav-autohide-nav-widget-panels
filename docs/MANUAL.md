@@ -1,12 +1,12 @@
 # autohide-nav-widget-panels manual for AvNav
 
-Plugin version 1.0.1 · manual v0.7 · 11 December 2026
+Plugin version 1.1.0 · manual v0.8 · 13 December 2026
 
 This manual is also available in Dutch (Nederlands) and German (Deutsch). All language versions are in the [docs folder](https://github.com/teesix/avnav-autohide-nav-widget-panels/tree/main/docs).
 
 ## Introduction
 
-On AvNav's navigation screen, white little windows (widgets) on the left and at the bottom show data such as position, zoom, wind, depth, route, time, course and speed. They take up a large part of the chart. This plugin hides the left panel and the bottom bar automatically when you have not touched the screen for an adjustable time, and shows them again as soon as you touch the edge of the chart.
+On AvNav's navigation screen, white little windows (widgets) on the left and at the bottom show data such as position, zoom, wind, depth, route, time, course and speed. They take up a large part of the chart. This plugin hides the left panel and the bottom bar automatically when you have not touched the screen for an adjustable time, and shows them again when you hold your finger for a moment where they were.
 
 AvNav itself can only hide the button bar on the right automatically (Display Settings → Buttons → "auto hide buttons on NavPage"). That setting remains usable; together they give an almost completely free chart.
 
@@ -16,9 +16,9 @@ The plugin works with AvNav release 20261102 and newer. It has been tested on An
 
 | File | Purpose |
 | --- | --- |
-| `avnav-autohide-nav-widget-panels-1.0.1.zip` | The plugin. You upload this in AvNav. Download it from the [Releases page](https://github.com/teesix/avnav-autohide-nav-widget-panels/releases), under the heading **Assets**. |
+| `avnav-autohide-nav-widget-panels-1.1.0.zip` | The plugin. You upload this in AvNav. Download it from the [Releases page](https://github.com/teesix/avnav-autohide-nav-widget-panels/releases), under the heading **Assets**. |
 
-The zip contains one folder, `autohide-nav-widget-panels`, with `plugin.mjs` (the code), `plugin.css` (the hiding and the touch strips), `plugin.json` (version and description), `icon.svg` and `LICENSE`. Do not unzip it! Make sure your file manager app does not unzip it either.
+The zip contains one folder, `autohide-nav-widget-panels`, with `plugin.mjs` (the code), `plugin.css` (the hiding), `plugin.json` (version and description), `icon.svg` and `LICENSE`. Do not unzip it! Make sure your file manager app does not unzip it either.
 
 In AvNav the plugin is called `user-autohide-nav-widget-panels`. There is no widget: the plugin starts by itself when AvNav loads.
 
@@ -26,9 +26,9 @@ In AvNav the plugin is called `user-autohide-nav-widget-panels`. There is no wid
 
 For those who already know AvNav. All steps are included, without explanation. If you want to know what you are doing and why, use the **Detailed installation with explanation** below.
 
-1. Download `avnav-autohide-nav-widget-panels-1.0.1.zip` (or the newer version) from the [Releases page](https://github.com/teesix/avnav-autohide-nav-widget-panels/releases) (under **Assets**) on the device you use AvNav with. Do not unzip it! Make sure your file manager app does not unzip it either.
+1. Download `avnav-autohide-nav-widget-panels-1.1.0.zip` (or the newer version) from the [Releases page](https://github.com/teesix/avnav-autohide-nav-widget-panels/releases) (under **Assets**) on the device you use AvNav with. Do not unzip it! Make sure your file manager app does not unzip it either.
 2. **Menu** → **Plugins** → **Upload** → choose the zip. If an icon of a file with curly braces { } appears at the top right, tap it and confirm "Reload?" with **Ok**.
-3. Go to the navigation screen and do not touch the screen for 30 seconds. The panels on the left and at the bottom disappear. Tap the left or bottom edge of the chart to bring them back.
+3. Go to the navigation screen and do not touch the screen for 30 seconds. The panels on the left and at the bottom disappear. Hold your finger still for half a second where they were to bring them back.
 4. Optional: settings via **Menu** → **User Apps** → **Panels** button (Autohide nav widget panels).
 
 You do not need to change anything in your layout. This plugin has no widget.
@@ -54,7 +54,7 @@ AvNav installs a plugin from one zip file. That file must be on the device you u
 
 1. On that device, open the Releases page of this plugin:
    https://github.com/teesix/avnav-autohide-nav-widget-panels/releases
-2. Look at the top version on the page (that is the newest) under the heading **Assets** and tap `avnav-autohide-nav-widget-panels-1.0.1.zip` (or the newer version).
+2. Look at the top version on the page (that is the newest) under the heading **Assets** and tap `avnav-autohide-nav-widget-panels-1.1.0.zip` (or the newer version).
 
    ![Releases page with the zip under Assets](plaatjes/A00a-releases-assets.png)
 
@@ -88,7 +88,7 @@ Do you use AvNav on a Raspberry Pi, Linux or Windows via a browser? Then downloa
 
    ![Plugins page with the Upload button](plaatjes/A00d-plugins-upload.png)
 
-4. The window for choosing a file opens. Go to **Downloads** and tap `avnav-autohide-nav-widget-panels-1.0.1.zip` (or the newer version).
+4. The window for choosing a file opens. Go to **Downloads** and tap `avnav-autohide-nav-widget-panels-1.1.0.zip` (or the newer version).
 
    ![Choosing the file in Downloads](plaatjes/A00c-bestand-kiezen.png)
 
@@ -113,9 +113,9 @@ With it AvNav tells you that plugin code has changed and that reloading is advis
 
 3. Do not touch the screen for 30 seconds. The panel on the left and the bar at the bottom fade and disappear. More of the chart is visible.
 
-   ![Navigation screen with the panels hidden; the arrows point to the left and bottom edge](plaatjes/A11-panelen-verborgen.jpg)
+   ![Navigation screen with the panels hidden; the arrows point to where the panels were](plaatjes/A11-panelen-verborgen.jpg)
 
-4. Tap the left or bottom edge of the chart, for example at one of the places the arrows point to. There is an invisible strip of about a finger's width there. The panels come back. That tap does not move the chart.
+4. Hold your finger still for half a second where a panel was, for example where the arrows point. The panels come back. That long press does not move the chart and opens no object info. A short tap there works on the chart as usual, for example for object info.
 
    ![The panels are back](plaatjes/A12-panelen-terug.jpg)
 
@@ -191,14 +191,17 @@ Source: the AvNav documentation on [plugins](https://github.com/wellenvogel/avna
 
 ### Showing again
 
-- Default: tap the edge of the chart, on the left or at the bottom. There is an invisible touch strip 40 pixels wide there. That tap is not passed on to the chart: the chart does not move and no buoy or position info opens.
-- With the setting "any tap on the map" every tap on the chart shows the panels; that first tap does nothing else.
-- Once the panels are visible again, a tap on a little window works as always. If you currently tap a little window to go to the instrument panels, you therefore first tap the edge to show the windows and then tap the window.
+- Default: long press (half a second, finger still) where a panel was: on the left where the left panel was, or at the bottom where the bottom bar was. The panels come back. That long press is not passed on to the chart: the chart does not move and no buoy or position info opens.
+- A short tap there works on the chart as usual, for example for object info. The panels stay hidden.
+- If your finger moves more than about 10 pixels, or you put down a second finger, it does not count as a long press and you pan or zoom as usual.
+- With the setting "long press anywhere on the map" a long press works anywhere on the chart.
+- Once the panels are visible again, a tap on a little window works as always. If you tap a little window to go to the instrument panels, you first long press to show the windows and then tap the window.
+- The time bar of the RWS layer works the same way: a short tap goes to the chart, a long press brings the time bar back.
 
 ### Timer while you are looking
 
 - As long as the panels are visible, every touch restarts the timer, including panning and zooming the chart.
-- If they are already hidden, they stay hidden when panning and zooming. Only a tap on the edge shows them again.
+- If they are already hidden, they stay hidden when panning and zooming. Only a long press where they were shows them again.
 
 ### On and off via Tools
 
@@ -223,8 +226,7 @@ If you switch on "Button on map page" in the settings, a **Widgets** button appe
 | Hide after (mm:ss) | 00:30 | Time without touch until the panels disappear, for example 00:30 or 02:00 (maximum 99:59). 00:00 switches hiding off. |
 | Hide left panel | on | Include the left widget panel. |
 | Hide bottom panel | on | Include the bottom widget bar. |
-| Show again on | tap in the edge area | Tap the edge, or any tap on the chart (any tap on the map). |
-| Edge area width (px) | 40 | Width of the invisible touch strip. Only visible with "tap in the edge area". |
+| Show again on | long press where the panels were | Long press where the panels were, or anywhere on the chart (long press anywhere on the map). |
 | Button on map page | off | Extra "Widgets" button in the button bar. |
 | Fade | on | Short fade when hiding and showing, or switch immediately. |
 
@@ -232,7 +234,7 @@ If you switch on "Button on map page" in the settings, a **Widgets** button appe
 
 The [scale bar plugin](https://github.com/teesix/avnav-scalebar-double-uom-full-zoom) with position "auto" finds the free bottom-left corner by itself, next to the left panel and above the bottom bar. It does not count hidden panels. When the little windows disappear, the bar moves to the real bottom-left corner by itself; when they come back, it moves along again. You do not need to set anything on the scale bar.
 
-In the corner the touch strip lies over the scale bar. A tap on the bar then shows the little windows. The bar itself does nothing on a tap, so nothing is lost.
+If the scale bar sits in the corner where a panel was, a long press on the bar brings the panels back. The bar itself does nothing when touched, so nothing is lost.
 
 ## Troubleshooting
 
@@ -241,8 +243,8 @@ In the corner the touch strip lies over the scale bar. A tap on the bar then sho
 | Panels never disappear | Check Tools → Auto hide navigation panels (must be highlighted) and Hide after (not 00:00). If the layout is in edit mode or a dialog is open, nothing is hidden. |
 | Line missing in Tools | Check on the Plugins page whether `user-autohide-nav-widget-panels` is active and reload AvNav. If it is missing after an AvNav update, use the settings (**Menu** → **User Apps** → **Panels**) or the **Widgets** button (switch it on with **Button on map page** in those settings). |
 | Cannot find the settings | **Menu** → **User Apps** → **Panels** button. If it is not there, the plugin is not loaded: reload AvNav. |
-| A tap on the edge does nothing | Make Edge area width larger, or choose Show again on: any tap on the map. |
-| The chart reacts to the first tap | You tapped outside the edge. Tap closer to the left or bottom side, or choose "any tap on the map". |
+| Panels do not come back | Keep your finger really still for half a second where a panel was. Or choose Show again on: long press anywhere on the map. |
+| A short tap gives object info instead of the panels | That is intended: a short tap works on the chart, a long press brings the panels back. |
 | Buttons on the right stay visible | AvNav hides those itself: Display Settings → Buttons → auto hide buttons on NavPage. |
 
 ## Questions and feedback
