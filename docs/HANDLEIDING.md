@@ -1,12 +1,12 @@
 # Handleiding autohide-nav-widget-panels voor AvNav
 
-Plugin versie 1.0.1 · handleiding v0.7 · 11 december 2026
+Plugin versie 1.1.0 · handleiding v0.8 · 13 december 2026
 
 Deze handleiding is er ook in het Engels (English) en het Duits (Deutsch). Alle taalversies staan in de [map docs](https://github.com/teesix/avnav-autohide-nav-widget-panels/tree/main/docs).
 
 ## Inleiding
 
-Op het navigatiescherm van AvNav staan links en onder witte venstertjes (widgets) met gegevens als positie, zoom, wind, diepte, route, tijd, koers en snelheid. Ze nemen een flink deel van de kaart weg. Deze plugin verbergt het linker paneel en de onderbalk automatisch als je het scherm een instelbare tijd niet aanraakt, en toont ze weer zodra je de rand van de kaart aanraakt.
+Op het navigatiescherm van AvNav staan links en onder witte venstertjes (widgets) met gegevens als positie, zoom, wind, diepte, route, tijd, koers en snelheid. Ze nemen een flink deel van de kaart weg. Deze plugin verbergt het linker paneel en de onderbalk automatisch als je het scherm een instelbare tijd niet aanraakt, en toont ze weer als je even je vinger houdt op de plek waar ze stonden.
 
 AvNav kan zelf alleen de knoppenbalk rechts automatisch verbergen (Display Settings → Buttons → "auto hide buttons on NavPage"). Die instelling blijft gewoon bruikbaar; samen geven ze een bijna volledig vrije kaart.
 
@@ -16,9 +16,9 @@ De plugin werkt op AvNav release 20261102 en nieuwer. Hij is getest op Android (
 
 | Bestand | Waarvoor |
 | --- | --- |
-| `avnav-autohide-nav-widget-panels-1.0.1.zip` | De plugin. Deze upload je in AvNav. Te downloaden op de [Releases-pagina](https://github.com/teesix/avnav-autohide-nav-widget-panels/releases), onder het kopje **Assets**. |
+| `avnav-autohide-nav-widget-panels-1.1.0.zip` | De plugin. Deze upload je in AvNav. Te downloaden op de [Releases-pagina](https://github.com/teesix/avnav-autohide-nav-widget-panels/releases), onder het kopje **Assets**. |
 
-In de zip zit één map, `autohide-nav-widget-panels`, met `plugin.mjs` (de code), `plugin.css` (het verbergen en de aanraakstroken), `plugin.json` (versie en omschrijving), `icon.svg` en `LICENSE`. Pak de zip niet uit! Let op dat je bestandsbeheer-app dat ook niet doet.
+In de zip zit één map, `autohide-nav-widget-panels`, met `plugin.mjs` (de code), `plugin.css` (het verbergen), `plugin.json` (versie en omschrijving), `icon.svg` en `LICENSE`. Pak de zip niet uit! Let op dat je bestandsbeheer-app dat ook niet doet.
 
 De plugin heet in AvNav `user-autohide-nav-widget-panels`. Er is geen widget: de plugin start vanzelf als AvNav laadt.
 
@@ -26,9 +26,9 @@ De plugin heet in AvNav `user-autohide-nav-widget-panels`. Er is geen widget: de
 
 Voor wie AvNav al kent. Alle stappen staan erin, zonder uitleg. Wil je weten wat je doet en waarom, gebruik dan de **Uitgebreide installatie met uitleg** hieronder.
 
-1. Download `avnav-autohide-nav-widget-panels-1.0.1.zip` (of de nieuwere versie) van de [Releases-pagina](https://github.com/teesix/avnav-autohide-nav-widget-panels/releases) (onder **Assets**) op het apparaat waarmee je AvNav bedient. Pak de zip niet uit! Let op dat je bestandsbeheer-app dat ook niet doet.
+1. Download `avnav-autohide-nav-widget-panels-1.1.0.zip` (of de nieuwere versie) van de [Releases-pagina](https://github.com/teesix/avnav-autohide-nav-widget-panels/releases) (onder **Assets**) op het apparaat waarmee je AvNav bedient. Pak de zip niet uit! Let op dat je bestandsbeheer-app dat ook niet doet.
 2. **Menu** → **Plugins** → **Upload** → kies de zip. Verschijnt er rechtsboven een icoontje van een bestandje met accolades { }, tik erop en bevestig "Reload?" met **Ok**.
-3. Ga naar het navigatiescherm en raak het scherm 30 seconden niet aan. De panelen links en onder verdwijnen. Tik in de linker- of onderrand van de kaart om ze terug te halen.
+3. Ga naar het navigatiescherm en raak het scherm 30 seconden niet aan. De panelen links en onder verdwijnen. Houd je vinger een halve seconde stil op de plek waar ze stonden om ze terug te halen.
 4. Optioneel: instellingen via **Menu** → **User Apps** → knop **Panels** (Autohide nav widget panels).
 
 Je hoeft niets aan je layout te veranderen. Deze plugin heeft geen widget.
@@ -54,7 +54,7 @@ AvNav installeert een plugin uit één zip-bestand. Dat bestand moet op het appa
 
 1. Open op dat apparaat de Releases-pagina van deze plugin:
    https://github.com/teesix/avnav-autohide-nav-widget-panels/releases
-2. Kijk bij de bovenste versie op de pagina (dat is de nieuwste) onder het kopje **Assets** en tik op `avnav-autohide-nav-widget-panels-1.0.1.zip` (of de nieuwere versie).
+2. Kijk bij de bovenste versie op de pagina (dat is de nieuwste) onder het kopje **Assets** en tik op `avnav-autohide-nav-widget-panels-1.1.0.zip` (of de nieuwere versie).
 
    ![Releases-pagina met de zip onder Assets](plaatjes/A00a-releases-assets.png)
 
@@ -88,7 +88,7 @@ Gebruik je AvNav op een Raspberry Pi, Linux of Windows via een browser? Dan down
 
    ![Plugins-pagina met de knop Upload](plaatjes/A00d-plugins-upload.png)
 
-4. Het venster om een bestand te kiezen opent. Ga naar **Downloads** en tik op `avnav-autohide-nav-widget-panels-1.0.1.zip` (of de nieuwere versie).
+4. Het venster om een bestand te kiezen opent. Ga naar **Downloads** en tik op `avnav-autohide-nav-widget-panels-1.1.0.zip` (of de nieuwere versie).
 
    ![Bestand kiezen in Downloads](plaatjes/A00c-bestand-kiezen.png)
 
@@ -113,9 +113,9 @@ AvNav laat daarmee weten dat er plugin-code is veranderd en dat herladen verstan
 
 3. Raak het scherm 30 seconden niet aan. Het paneel links en de balk onderin vervagen en verdwijnen. De kaart is voor een groter deel zichtbaar.
 
-   ![Navigatiescherm met de panelen verborgen; de pijlen wijzen naar de linker- en onderrand](plaatjes/A11-panelen-verborgen.jpg)
+   ![Navigatiescherm met de panelen verborgen; de pijlen wijzen naar de plekken waar de panelen stonden](plaatjes/A11-panelen-verborgen.jpg)
 
-4. Tik in de linker- of onderrand van de kaart, bijvoorbeeld op een van de plekken waar de pijlen naar wijzen. Daar ligt een onzichtbare strook van ongeveer een vingerbreedte. De panelen komen terug. Die tik verschuift de kaart niet.
+4. Houd je vinger een halve seconde stil op de plek waar een paneel stond, bijvoorbeeld waar de pijlen naar wijzen. De panelen komen terug. Dat lange drukken verschuift de kaart niet en opent geen objectinfo. Een korte tik op die plek werkt gewoon op de kaart, bijvoorbeeld voor objectinfo.
 
    ![De panelen zijn terug](plaatjes/A12-panelen-terug.jpg)
 
@@ -191,14 +191,17 @@ Bron: de AvNav-documentatie over [plugins](https://github.com/wellenvogel/avnav/
 
 ### Weer tonen
 
-- Standaard: tik in de rand van de kaart, links of onder. Daar ligt een onzichtbare aanraakstrook van 40 pixels breed. Die tik gaat niet door naar de kaart: de kaart verschuift niet en er gaat geen boei- of positie-info open.
-- Met de instelling "any tap on the map" toont elke tik op de kaart de panelen; die eerste tik doet verder niets.
-- Zijn de panelen weer zichtbaar, dan werkt een tik op een venstertje zoals altijd. Wie nu op een venstertje tikt om naar de instrumentpanelen te gaan, tikt dus eerst in de rand om de venstertjes te tonen en dan op het venstertje.
+- Standaard: druk lang (een halve seconde, vinger stil) op de plek waar een paneel stond: links waar het linker paneel stond, of onder waar de onderbalk stond. De panelen komen terug. Dat lange drukken gaat niet door naar de kaart: de kaart verschuift niet en er gaat geen boei- of positie-info open.
+- Een korte tik op die plek werkt gewoon op de kaart, bijvoorbeeld voor objectinfo. De panelen blijven dan verborgen.
+- Beweegt je vinger meer dan ongeveer 10 pixels, of zet je een tweede vinger neer, dan telt het niet als lang drukken en schuif of zoom je gewoon.
+- Met de instelling "long press anywhere on the map" werkt lang drukken overal op de kaart.
+- Zijn de panelen weer zichtbaar, dan werkt een tik op een venstertje zoals altijd. Wie op een venstertje tikt om naar de instrumentpanelen te gaan, drukt dus eerst lang om de venstertjes te tonen en tikt dan op het venstertje.
+- De tijdbalk van de RWS-laag werkt op dezelfde manier: kort tikken gaat naar de kaart, lang drukken haalt de tijdbalk terug.
 
 ### Timer tijdens het kijken
 
 - Zolang de panelen zichtbaar zijn, start elke aanraking de timer opnieuw, ook schuiven en zoomen op de kaart.
-- Zijn ze al verborgen, dan blijven ze verborgen bij schuiven en zoomen. Alleen een tik in de rand toont ze weer.
+- Zijn ze al verborgen, dan blijven ze verborgen bij schuiven en zoomen. Alleen lang drukken waar ze stonden toont ze weer.
 
 ### Aan en uit via Tools
 
@@ -223,8 +226,7 @@ Zet je in de instellingen "Button on map page" aan, dan komt er een knop **Widge
 | Hide after (mm:ss) | 00:30 | Tijd zonder aanraking tot de panelen verdwijnen, bijvoorbeeld 00:30 of 02:00 (maximaal 99:59). 00:00 zet het verbergen uit. |
 | Hide left panel | aan | Het linker widgetpaneel meenemen. |
 | Hide bottom panel | aan | De onderste widgetbalk meenemen. |
-| Show again on | tap in the edge area | Tik in de rand, of elke tik op de kaart (any tap on the map). |
-| Edge area width (px) | 40 | Breedte van de onzichtbare aanraakstrook. Alleen zichtbaar bij "tap in the edge area". |
+| Show again on | long press where the panels were | Lang drukken waar de panelen stonden, of overal op de kaart (long press anywhere on the map). |
 | Button on map page | uit | Extra knop "Widgets" in de knoppenbalk. |
 | Fade | aan | Korte vervaging bij verbergen en tonen, of direct wisselen. |
 
@@ -232,7 +234,7 @@ Zet je in de instellingen "Button on map page" aan, dan komt er een knop **Widge
 
 De [schaalbalk-plugin](https://github.com/teesix/avnav-scalebar-double-uom-full-zoom) met positie "auto" zoekt zelf de vrije hoek linksonder, naast het linker paneel en boven de onderbalk. Verborgen panelen telt hij niet mee. Verdwijnen de venstertjes, dan schuift de balk vanzelf naar de echte hoek linksonder; komen ze terug, dan schuift hij weer mee. Aan de schaalbalk hoef je niets in te stellen.
 
-In de hoek ligt de aanraakstrook over de schaalbalk heen. Een tik op de balk toont dan de venstertjes. De balk zelf doet niets bij een tik, dus er gaat niets verloren.
+Staat de schaalbalk in de hoek op een plek waar een paneel stond, dan haalt lang drukken op de balk de panelen terug. De balk zelf doet niets bij aanraken, dus er gaat niets verloren.
 
 ## Problemen oplossen
 
@@ -241,8 +243,8 @@ In de hoek ligt de aanraakstrook over de schaalbalk heen. Een tik op de balk too
 | Panelen verdwijnen nooit | Controleer Tools → Auto hide navigation panels (moet oplichten) en Hide after (niet 00:00). Staat de layout in bewerkmodus of is er een dialoog open, dan wordt niets verborgen. |
 | Regel ontbreekt in Tools | Controleer op de Plugins-pagina of `user-autohide-nav-widget-panels` actief is en herlaad AvNav. Ontbreekt hij na een AvNav-update, gebruik dan de instellingen (**Menu** → **User Apps** → **Panels**) of de knop **Widgets** (aanzetten met **Button on map page** in die instellingen). |
 | Instellingen niet te vinden | **Menu** → **User Apps** → knop **Panels**. Staat die er niet, dan is de plugin niet geladen: herlaad AvNav. |
-| Tik in de rand doet niets | Maak Edge area width groter, of kies Show again on: any tap on the map. |
-| Kaart reageert op de eerste tik | Je tikte buiten de rand. Tik dichter bij de linker- of onderkant, of kies "any tap on the map". |
+| Panelen komen niet terug | Houd je vinger echt stil, een halve seconde, op de plek waar een paneel stond. Of kies Show again on: long press anywhere on the map. |
+| Korte tik geeft objectinfo in plaats van de panelen | Dat is de bedoeling: kort tikken werkt op de kaart, lang drukken haalt de panelen terug. |
 | Knoppen rechts blijven staan | Die verbergt AvNav zelf: Display Settings → Buttons → auto hide buttons on NavPage. |
 
 ## Vragen en meldingen

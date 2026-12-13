@@ -2,7 +2,7 @@
  * autohide-nav-widget-panels __VERSION__
  * AvNav plugin: hides the widget panels on the NavPage (left panel and bottom bar)
  * after a configurable time without touching the screen.
- * A tap in the edge area where the panels were shows them again.
+ * A long press where the panels were shows them again; a short tap goes to the map as usual.
  *
  * MIT License - see LICENSE
  */
@@ -11,7 +11,9 @@ const NAVPAGE_ID = 'navpage';
 const NAVTOOLS_TITLE = 'Navigation tools';
 const CLS = 'ahnwp';
 const FADE_MS = 300;
-const GHOST_CLICK_MS = 400;
+const GHOST_CLICK_MS = 500;
+const LONG_PRESS_MS = 500;
+const MOVE_TOLERANCE = 10;
 
 const DEFAULTS = {
     enabled: true,
@@ -19,7 +21,6 @@ const DEFAULTS = {
     hideLeft: true,
     hideBottom: true,
     showOn: 'edge',
-    edgeWidth: 40,
     mapButton: false,
     fade: true
 };
@@ -32,11 +33,6 @@ function parseTime(v) {
     const s = parseInt(m[2], 10);
     if (s > 59) return undefined;
     return parseInt(m[1], 10) * 60 + s;
-}
-
-function numberOr(v, def) {
-    const n = parseFloat(v);
-    return isFinite(n) ? n : def;
 }
 
 function visibleRect(el) {
@@ -60,7 +56,7 @@ export default async (api) => {
     let hidden = false;          // panels hidden (or fading out)
     let lastActivity = Date.now();
     let fadeTimer;
-    let stripHoldUntil = 0;      // keep the strips a moment after a tap (ghost clicks)
+    let zones = [];              // screen areas where the hidden panels were
 
     const timeoutSec = () => {
         const t = parseTime(settings.hideAfter);
@@ -85,17 +81,32 @@ export default async (api) => {
         body.classList.toggle(CLS + '-nofade', !settings.fade);
     }
 
+    /** remember where the panels are, so a long press there brings them back */
+    function rememberZones() {
+        zones = [];
+        const page = navPage();
+        if (!page) return;
+        if (settings.hideLeft) {
+            const r = visibleRect(page.querySelector('.widgetContainer.left'));
+            if (r) zones.push(r);
+        }
+        if (settings.hideBottom) {
+            const r = visibleRect(page.querySelector('.bottomSection'));
+            if (r) zones.push(r);
+        }
+    }
+
     function hide() {
         if (hidden) return;
-        hidden = true;
         applyPanelClasses();
+        rememberZones();
+        hidden = true;
         body.classList.add(CLS + '-fading');
         window.clearTimeout(fadeTimer);
         const finish = () => {
             if (!hidden) return;
             body.classList.add(CLS + '-hidden');
             notifyResize();
-            updateStrips();
         };
         if (settings.fade) fadeTimer = window.setTimeout(finish, FADE_MS);
         else finish();
@@ -118,78 +129,78 @@ export default async (api) => {
         } else {
             body.classList.remove(CLS + '-fading');
         }
-        updateStrips();
     }
 
-    // ---------- edge strips: invisible touch areas over the map ----------
-    const strips = {};
-    function makeStrip(name) {
-        const el = document.createElement('div');
-        el.className = CLS + 'Strip ' + CLS + 'Strip-' + name;
-        el.style.display = 'none';
-        const swallow = (ev) => {
-            ev.preventDefault();
-            ev.stopPropagation();
-        };
-        el.addEventListener('pointerdown', swallow);
-        el.addEventListener('touchstart', swallow, {passive: false});
-        el.addEventListener('mousedown', swallow);
-        el.addEventListener('wheel', swallow, {passive: false});
-        el.addEventListener('contextmenu', swallow);
-        const doShow = (ev) => {
-            swallow(ev);
-            stripHoldUntil = Date.now() + GHOST_CLICK_MS;
-            show();
-            window.setTimeout(updateStrips, GHOST_CLICK_MS + 50);
-        };
-        el.addEventListener('pointerup', doShow);
-        el.addEventListener('click', swallow);
-        body.appendChild(el);
-        return el;
-    }
-    strips.left = makeStrip('left');
-    strips.bottom = makeStrip('bottom');
-    strips.all = makeStrip('all');
+    // ---------- long press ----------
+    // A short tap always goes to the map as usual (e.g. object info).
+    // A long press where the hidden panels were brings them back.
+    // When the long press time is reached the map gets a pointercancel, so
+    // OpenLayers ends the touch without a click (no object info). The pointerup
+    // itself is let through; only the click and context menu after it are swallowed.
+    const inRect = (r, x, y) => r && x >= r.left && x < r.right && y >= r.top && y < r.bottom;
+    let press = null;            // running long press
+    let swallowUntil = 0;        // swallow click/contextmenu after a long press
 
-    function place(el, r) {
-        if (!r || r.width < 1 || r.height < 1) { el.style.display = 'none'; return; }
-        el.style.left = r.left + 'px';
-        el.style.top = r.top + 'px';
-        el.style.width = r.width + 'px';
-        el.style.height = r.height + 'px';
-        el.style.display = 'block';
+    function pressAction(ev, page) {
+        const x = ev.clientX, y = ev.clientY;
+        if (hidden) {
+            if (settings.showOn === 'any') {
+                return inRect(visibleRect(page.querySelector('.map')), x, y) ? 'show' : undefined;
+            }
+            return zones.some((r) => inRect(r, x, y)) ? 'show' : undefined;
+        }
+        return undefined;
     }
 
-    function updateStrips() {
+    function cancelPress() {
+        if (press) window.clearTimeout(press.timer);
+        press = null;
+    }
+
+    window.addEventListener('pointerdown', (ev) => {
+        if (press) { cancelPress(); return; } // second finger: pinch, not a long press
+        if (!ev.isPrimary || ev.button !== 0) return;
         const page = navPage();
-        const wanted = page && (hidden || Date.now() < stripHoldUntil);
-        if (!wanted) {
-            for (const k in strips) strips[k].style.display = 'none';
-            return;
+        if (!page || page.classList.contains('editing') || dialogOpen()) return;
+        const action = pressAction(ev, page);
+        if (!action) return;
+        press = {id: ev.pointerId, x: ev.clientX, y: ev.clientY, action: action, fired: false,
+            target: ev.target, pointerType: ev.pointerType};
+        press.timer = window.setTimeout(() => {
+            if (!press) return;
+            press.fired = true;
+            try {
+                press.target.dispatchEvent(new PointerEvent('pointercancel', {
+                    bubbles: true, pointerId: press.id, pointerType: press.pointerType,
+                    isPrimary: true, clientX: press.x, clientY: press.y, button: -1
+                }));
+            } catch (e) { /* ignore */ }
+            if (press.action === 'show') show();
+        }, LONG_PRESS_MS);
+    }, true);
+
+    window.addEventListener('pointermove', (ev) => {
+        if (!press || press.fired || ev.pointerId !== press.id) return;
+        if (Math.abs(ev.clientX - press.x) > MOVE_TOLERANCE || Math.abs(ev.clientY - press.y) > MOVE_TOLERANCE) cancelPress();
+    }, true);
+
+    window.addEventListener('pointerup', (ev) => {
+        if (!press || ev.pointerId !== press.id) return;
+        if (press.fired) swallowUntil = Date.now() + GHOST_CLICK_MS;
+        cancelPress();
+    }, true);
+
+    window.addEventListener('pointercancel', (ev) => {
+        if (press && ev.pointerId === press.id && ev.isTrusted) cancelPress();
+    }, true);
+
+    const swallowAfterPress = (ev) => {
+        if ((press && press.fired) || Date.now() < swallowUntil) {
+            ev.preventDefault();
+            ev.stopImmediatePropagation();
         }
-        const map = visibleRect(page.querySelector('.map'));
-        if (!map) {
-            for (const k in strips) strips[k].style.display = 'none';
-            return;
-        }
-        // keep the strips away from the button bar (it can lie over the map in "map float" mode)
-        let right = map.right;
-        const bc = visibleRect(page.querySelector('.buttonContainer'));
-        if (bc && bc.left > map.left && bc.left < right) right = bc.left;
-        const w = Math.max(10, numberOr(settings.edgeWidth, DEFAULTS.edgeWidth));
-        if (settings.showOn === 'any') {
-            place(strips.all, {left: map.left, top: map.top, width: right - map.left, height: map.height});
-            strips.left.style.display = strips.bottom.style.display = 'none';
-            return;
-        }
-        strips.all.style.display = 'none';
-        if (settings.hideLeft) {
-            place(strips.left, {left: map.left, top: map.top, width: w, height: map.height});
-        } else strips.left.style.display = 'none';
-        if (settings.hideBottom) {
-            place(strips.bottom, {left: map.left, top: map.bottom - w, width: right - map.left, height: w});
-        } else strips.bottom.style.display = 'none';
-    }
+    };
+    ['click', 'contextmenu', 'dblclick'].forEach((t) => window.addEventListener(t, swallowAfterPress, true));
 
     // ---------- activity ----------
     const activity = () => {
@@ -204,7 +215,6 @@ export default async (api) => {
         const page = navPage();
         if (!active() || !page || page.classList.contains('editing')) {
             show();
-            updateStrips();
             return;
         }
         if (dialogOpen()) {
@@ -212,9 +222,15 @@ export default async (api) => {
             return;
         }
         if (!hidden && Date.now() - lastActivity >= timeoutSec() * 1000) hide();
-        updateStrips();
     }, 500);
-    window.addEventListener('resize', () => window.setTimeout(updateStrips, 100));
+    // screen rotated or window resized while hidden: the remembered areas no longer fit, show the panels
+    let winSize = window.innerWidth + 'x' + window.innerHeight;
+    window.addEventListener('resize', () => {
+        const ns = window.innerWidth + 'x' + window.innerHeight;
+        if (ns === winSize) return;
+        winSize = ns;
+        if (hidden) show();
+    });
 
     // ---------- settings ----------
     function saveSettings(nv) {
@@ -236,11 +252,8 @@ export default async (api) => {
         {name: 'hideBottom', type: 'BOOLEAN', displayName: 'Hide bottom panel', default: DEFAULTS.hideBottom,
             description: 'Hide the widget bar below the map.'},
         {name: 'showOn', type: 'SELECT', displayName: 'Show again on', default: DEFAULTS.showOn,
-            list: [{label: 'tap in the edge area', value: 'edge'}, {label: 'any tap on the map', value: 'any'}],
-            description: '"edge area": tap the edge of the map where the panels were. "any tap": the first tap anywhere on the map only shows the panels.'},
-        {name: 'edgeWidth', type: 'NUMBER', displayName: 'Edge area width (px)', default: DEFAULTS.edgeWidth,
-            condition: {showOn: 'edge'},
-            description: 'Width of the invisible touch area along the left and bottom edge of the map.'},
+            list: [{label: 'long press where the panels were', value: 'edge'}, {label: 'long press anywhere on the map', value: 'any'}],
+            description: 'Hold your finger still for half a second where the panels were (or anywhere on the map) to bring them back. A short tap always works on the map as usual, e.g. for object info.'},
         {name: 'mapButton', type: 'BOOLEAN', displayName: 'Button on map page', default: DEFAULTS.mapButton,
             description: 'Show an extra button in the button bar of the map page to hide or show the panels right away.'},
         {name: 'fade', type: 'BOOLEAN', displayName: 'Fade', default: DEFAULTS.fade,
@@ -252,7 +265,7 @@ export default async (api) => {
         parameters.forEach((p) => { values[p.name] = settings[p.name]; });
         api.showDialog({
             title: 'Autohide nav widget panels',
-            text: 'Hides the widget panels on the map page after a while without touching the screen. Tap the edge of the map to show them again. Settings are stored on this device.',
+            text: 'Hides the widget panels on the map page after a while without touching the screen. Long press where they were to show them again. Settings are stored on this device.',
             parameters: parameters,
             values: values,
             buttons: [
@@ -260,7 +273,6 @@ export default async (api) => {
                 {name: 'DBOk', close: true, onClick: (e, current) => {
                     const nv = Object.assign({}, current);
                     if (parseTime(nv.hideAfter) === undefined) nv.hideAfter = settings.hideAfter;
-                    nv.edgeWidth = numberOr(nv.edgeWidth, DEFAULTS.edgeWidth);
                     saveSettings(nv);
                 }}
             ]
